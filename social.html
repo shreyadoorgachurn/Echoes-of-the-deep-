@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Media | Echoes Of The Deep</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <h2 class="logo">Echoes Of The Deep</h2>
+            <nav>
+                <ul>
+                    <li><a href="Home.html">Home</a></li>
+                    <li><a href="Marine.html">Marine Life & Environment</a></li>
+                    <li><a href="About_us.html">About Us</a></li>
+                    <li><a href="Get_involved.html">Get Involved</a></li>
+                    <li><a href="News.html">News & Media</a></li>
+                    <li><a href="Portfolio.html">Portfolio</a></li>
+                    <li><a href="Resources.html">Resources</a></li>
+                    <li><a href="join.html">Joining Us</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                    <li><a href="Support.html">Support & Policies</a></li>
+                    <li><a href="Events.html">Events</a></li>
+                    <li><a href="social.html"class="active">Social Media</a></li>
+                    <li><a href="#" id="search-icon" aria-label="Search"><i class="fas fa-search"></i></a></li>
+                </ul>
+            </nav>
+            <div class="search-container">
+                <input type="text" id="search-bar" placeholder="Search pages..." />
+            </div>
+        </nav>
+    </header>
+
+  <div class="social-tabs">
+    <button class="active">Facebook</button>
+  </div>
+
+  <main class="feed-container">
+    <div class="post-box">
+      <input type="text" placeholder="What's on your mind?" />
+    </div>
+
+    <div class="post">
+      <div class="post-header">
+        <div class="avatar">
+          <img src="image/sea.jpg" alt="Echoes of the Deep Logo" class="title-image">
+        </div>
+        <div class="post-info">
+          <h3>Echoes of the Deep</h3>
+          <span>Posted 2 hours ago</span>
+        </div>
+      </div>
+      <p>Join us in protecting marine life! Our latest expedition discovered a new coral reef ecosystem off the coast of
+        Mauritius. 🌊</p>
+      <div class="post-image">
+        <img src="image/social1.jpg" alt="A vibrant coral reef ecosystem teeming with fish."
+          style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+      </div>
+      <div class="post-stats">
+        <span>👍 245 likes</span>
+        <span>42 comments • 18 shares</span>
+      </div>
+    </div>
+
+    <div class="post">
+      <div class="post-header">
+        <div class="avatar">
+          <img src="image/sea.jpg" alt="Echoes of the Deep Logo" class="title-image">
+        </div>
+        <div class="post-info">
+          <h3>Echoes of the Deep</h3>
+          <span>Posted yesterday</span>
+        </div>
+      </div>
+      <p>Plastic pollution in our oceans continues to threaten marine ecosystems. Help us make a difference by reducing
+        single-use plastics. 🌊</p>
+      <div class="post-image">
+        <img src="image/social2.jpg" alt="Marine Pollution."
+          style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+        <div>
+          <div class="post-stats">
+            <span>👍 189 likes</span>
+            <span>31 comments • 25 shares</span>
+          </div>
+        </div>
+  </main>
+  <footer>
+    <p>Copyright &copy; 2025 Echoes Of The Deep</p>
+  </footer>
+
+  <script>
+    const searchIcon = document.getElementById('search-icon');
+    const searchContainer = document.querySelector('.search-container');
+    const searchBar = document.getElementById('search-bar');
+    const navLinks = document.querySelectorAll('.navbar ul li a');
+
+    // Show or hide search bar
+    searchIcon.addEventListener('click', function (event) {
+      event.preventDefault();
+      searchContainer.classList.toggle('active');
+      searchBar.value = "";
+      navLinks.forEach(link => link.parentElement.style.display = "inline-block");
+      searchBar.focus();
+    });
+
+    // Filter links dynamically
+    searchBar.addEventListener('keyup', function () {
+      const filter = searchBar.value.toLowerCase();
+      navLinks.forEach(link => {
+        const text = link.textContent.toLowerCase();
+        if (text.includes(filter)) {
+          link.parentElement.style.display = "inline-block";
+        } else {
+          link.parentElement.style.display = "none";
+        }
+      });
+    });
+
+    // Hide search on ESC key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === "Escape" && searchContainer.classList.contains('active')) {
+        searchContainer.classList.remove('active');
+        navLinks.forEach(link => link.parentElement.style.display = "inline-block");
+      }
+    });
+  </script>
+
+</body>
+
+</html>
